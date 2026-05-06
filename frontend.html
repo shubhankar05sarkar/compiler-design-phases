@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Compiler Phases Visualizer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<header>
+    <h1>Compiler Phases Visualizer</h1>
+    <p>Step-by-step compilation process</p>
+</header>
+
+<div class="main">
+
+    <div class="editor">
+        <h2>Code Editor</h2>
+
+        <textarea id="code">
+num = -4
+
+if num > 0:
+    if num % 2 == 0:
+        print("Positive Even")
+    else:
+        print("Positive Odd")
+elif num < 0:
+    if num % 2 == 0:
+        print("Negative Even")
+    else:
+        print("Negative Odd")
+else:
+    print("Number is Zero")
+        </textarea>
+
+        <button id="runBtn" onclick="run()">
+            Analyze Code
+        </button>
+    </div>
+
+    <div class="output">
+
+        <div class="card">
+            <h3 onclick="toggle(this)">1. Lexical Analysis</h3>
+            <pre id="lexical"></pre>
+        </div>
+
+        <div class="card">
+            <h3 onclick="toggle(this)">2. Syntax Analysis</h3>
+            <pre id="syntax"></pre>
+        </div>
+
+        <div class="card">
+            <h3 onclick="toggle(this)">3. Semantic Analysis</h3>
+            <pre id="semantic"></pre>
+        </div>
+
+        <div class="card">
+            <h3 onclick="toggle(this)">4. Intermediate Code</h3>
+            <pre id="intermediate"></pre>
+        </div>
+
+        <div class="card">
+            <h3 onclick="toggle(this)">5. Optimization</h3>
+            <pre id="optimization"></pre>
+        </div>
+
+        <div class="card">
+            <h3 onclick="toggle(this)">6. Code Generation</h3>
+            <pre id="codegen"></pre>
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
